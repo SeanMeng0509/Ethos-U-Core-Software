@@ -1,6 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
- *
+ * SPDX-FileCopyrightText: Copyright 2022-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -136,6 +135,9 @@ private:
         case tflite::TensorType::TensorType_INT32:
         case tflite::TensorType::TensorType_FLOAT32:
             size = 4;
+            break;
+        case tflite::TensorType::TensorType_INT64:
+            size = 8;
             break;
         default:
             printf("Warning: Unsupported tensor type\n");
