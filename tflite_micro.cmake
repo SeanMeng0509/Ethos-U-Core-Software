@@ -135,6 +135,12 @@ if (NOT ${CORE_SOFTWARE_ACCELERATOR} STREQUAL "CPU")
     target_compile_options(cmsis-nn PRIVATE
         ${TFLM_OPTIMIZATION_LEVEL})
 
+    # Enable optional restrict keyword.
+    # See CMSIS-NN/README.md#compiler-options for more info.
+    if (CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m7")
+        target_compile_definitions(cmsis-nn PRIVATE OPTIONAL_RESTRICT_KEYWORD=__restrict)
+    endif()
+
     tensorflow_target_sources_glob(tflu GLOB TRUE
         ${TFLM_PATH}/kernels/cmsis_nn/*.cc)
 
