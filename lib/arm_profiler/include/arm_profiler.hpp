@@ -1,6 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2021-2022 Arm Limited and/or its affiliates <open-source-office@arm.com>
- *
+ * SPDX-FileCopyrightText: Copyright 2021-2022, 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -36,8 +35,8 @@ public:
 private:
     size_t max_events_;
     std::unique_ptr<const char *[]> tags_;
-    std::unique_ptr<int32_t[]> start_ticks_;
-    std::unique_ptr<int32_t[]> end_ticks_;
+    std::unique_ptr<uint32_t[]> start_ticks_;
+    std::unique_ptr<uint32_t[]> end_ticks_;
 
     size_t num_events_;
 

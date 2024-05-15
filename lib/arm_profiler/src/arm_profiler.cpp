@@ -1,6 +1,5 @@
 /*
- * Copyright (c) 2021-2022 Arm Limited. All rights reserved.
- *
+ * SPDX-FileCopyrightText: Copyright 2021-2022, 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -30,8 +29,8 @@ namespace tflite {
 
 ArmProfiler::ArmProfiler(size_t max_events) : max_events_(max_events), num_events_(0) {
     tags_        = std::make_unique<const char *[]>(max_events_);
-    start_ticks_ = std::make_unique<int32_t[]>(max_events_);
-    end_ticks_   = std::make_unique<int32_t[]>(max_events_);
+    start_ticks_ = std::make_unique<uint32_t[]>(max_events_);
+    end_ticks_   = std::make_unique<uint32_t[]>(max_events_);
 }
 
 uint32_t ArmProfiler::BeginEvent(const char *tag) {
