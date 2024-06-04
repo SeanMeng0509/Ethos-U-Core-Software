@@ -25,7 +25,7 @@ project(core_software VERSION 0.0.1)
 # Define build options
 #
 
-SET(CMSIS_VER "5" CACHE STRING "CMSIS Version")
+set(CMSIS_VER "6" CACHE STRING "CMSIS Version")
 
 # Setup paths
 if (${CMSIS_VER} EQUAL 5)
