@@ -47,7 +47,7 @@ set(CORE_SOFTWARE_ACCELERATOR "NPU" CACHE STRING "Set NPU backend for Tensorflow
 set_property(CACHE CORE_SOFTWARE_ACCELERATOR PROPERTY STRINGS CPU CMSIS-NN NPU)
 
 # Define build options
-set(CORE_SOFTWARE_RTOS "None" CACHE STRING "Select RTOS to include. (None, MbedOS, FreeRTOS, Zephyr)")
+set(CORE_SOFTWARE_RTOS "None" CACHE STRING "Select RTOS to include. (None, All, ThreadX, FreeRTOS)")
 string(TOLOWER ${CORE_SOFTWARE_RTOS} CORE_SOFTWARE_RTOS_LOWER)
 
 set(LOG_NAMES err warning info debug)
@@ -70,7 +70,6 @@ include(cmsis.cmake)
 
 # Build core driver
 if (CORE_SOFTWARE_ACCELERATOR STREQUAL "NPU")
-    set(ETHOSU_PMU_INTERACTIVE OFF)
     add_subdirectory(${CORE_DRIVER_PATH} core_driver)
 endif()
 
