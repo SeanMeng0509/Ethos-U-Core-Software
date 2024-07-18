@@ -196,7 +196,8 @@ tensorflow_target_sources_glob(tflu GLOB_RECURSE FALSE
     ${TFLM_PATH}/../core/*.cc
     ${TFLM_PATH}/../core/api/*.cc
     ${TFLM_PATH}/../kernels/*.cc
-    ${TFLM_PATH}/../schema/*.cc)
+    ${TFLM_PATH}/../schema/*.cc
+    ${TFLM_PATH}/../../compiler/mlir/lite/schema/*.cc)
 
 target_include_directories(tflu PUBLIC
     ${TENSORFLOW_PATH})
