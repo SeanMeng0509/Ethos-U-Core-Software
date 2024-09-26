@@ -1,6 +1,5 @@
 #
 # SPDX-FileCopyrightText: Copyright 2021-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
-#
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -197,6 +196,7 @@ tensorflow_target_sources_glob(tflu GLOB_RECURSE FALSE
     ${TFLM_PATH}/../core/api/*.cc
     ${TFLM_PATH}/../kernels/*.cc
     ${TFLM_PATH}/../schema/*.cc
+    ${TFLM_PATH}/../../compiler/mlir/lite/core/api/*.cc
     ${TFLM_PATH}/../../compiler/mlir/lite/schema/*.cc)
 
 target_include_directories(tflu PUBLIC
