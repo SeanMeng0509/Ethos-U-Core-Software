@@ -127,9 +127,11 @@ private:
         switch (type) {
         case tflite::TensorType::TensorType_UINT8:
         case tflite::TensorType::TensorType_INT8:
+        case tflite::TensorType::TensorType_BOOL:
             size = 1;
             break;
         case tflite::TensorType::TensorType_INT16:
+        case tflite::TensorType::TensorType_UINT16:
             size = 2;
             break;
         case tflite::TensorType::TensorType_INT32:
