@@ -1,6 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2019-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
- *
+ * SPDX-FileCopyrightText: Copyright 2019-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -41,9 +40,6 @@ struct DataPtr {
 
     DataPtr(void *data = nullptr, size_t size = 0);
 
-    void invalidate();
-    void clean();
-
     char *begin() const;
     char *end() const;
 };
@@ -66,9 +62,6 @@ struct InferenceJob {
                  const std::vector<DataPtr> &expectedOutput,
                  const size_t numBytesToPrint = 0,
                  void *externalContext        = nullptr);
-
-    void invalidate();
-    void clean();
 };
 
 class InferenceProcess {
@@ -78,6 +71,7 @@ public:
     virtual bool runJob(InferenceJob &job);
 
 protected:
+    virtual void cleanDCache();
     static bool copyIfm(InferenceJob &job, tflite::MicroInterpreter &interpreter);
     static bool copyOfm(InferenceJob &job, tflite::MicroInterpreter &interpreter);
     static bool compareOfm(InferenceJob &job, tflite::MicroInterpreter &interpreter);

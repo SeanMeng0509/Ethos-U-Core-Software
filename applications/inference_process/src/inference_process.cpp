@@ -1,6 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2019-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
- *
+ * SPDX-FileCopyrightText: Copyright 2019-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -68,18 +67,6 @@ void printBase64(const uint8_t *data, size_t len) {
 namespace InferenceProcess {
 DataPtr::DataPtr(void *_data, size_t _size) : data(_data), size(_size) {}
 
-void DataPtr::invalidate() {
-#if defined(__DCACHE_PRESENT) && (__DCACHE_PRESENT == 1U)
-    SCB_InvalidateDCache_by_Addr(reinterpret_cast<uint32_t *>(data), size);
-#endif
-}
-
-void DataPtr::clean() {
-#if defined(__DCACHE_PRESENT) && (__DCACHE_PRESENT == 1U)
-    SCB_CleanDCache_by_Addr(reinterpret_cast<uint32_t *>(data), size);
-#endif
-}
-
 char *DataPtr::begin() const {
     return static_cast<char *>(data);
 }
@@ -101,36 +88,13 @@ InferenceJob::InferenceJob(const string &_name,
     networkModel(_networkModel), input(_input), output(_output), expectedOutput(_expectedOutput),
     numBytesToPrint(_numBytesToPrint), externalContext(_externalContext) {}
 
-void InferenceJob::invalidate() {
-    networkModel.invalidate();
-
-    for (auto &it : input) {
-        it.invalidate();
-    }
-
-    for (auto &it : output) {
-        it.invalidate();
-    }
-
-    for (auto &it : expectedOutput) {
-        it.invalidate();
-    }
-}
-
-void InferenceJob::clean() {
-    networkModel.clean();
-
-    for (auto &it : input) {
-        it.clean();
-    }
-
-    for (auto &it : output) {
-        it.clean();
-    }
-
-    for (auto &it : expectedOutput) {
-        it.clean();
-    }
+void InferenceProcess::cleanDCache() {
+#if defined(CPU_CACHE_ENABLE) && defined(__DCACHE_PRESENT) && (__DCACHE_PRESENT == 1U)
+    // Make sure the tensor arena is 32 byte aligned (or aligned to your systems cache line size)
+    // Clean the cache for the whole tensor arena as it's unknown if the IFM tensors are aligned
+    // according to cache line requirements.
+    SCB_CleanDCache_by_Addr(reinterpret_cast<uint32_t *>(tensorArena), tensorArenaSize);
+#endif
 }
 
 InferenceProcess::InferenceProcess(uint8_t *_tensorArena, size_t _tensorArenaSize) :
@@ -170,6 +134,9 @@ bool InferenceProcess::runJob(InferenceJob &job) {
     if (copyIfm(job, interpreter)) {
         return true;
     }
+
+    // Clean the data cache for the tensor arena so IFM data is available in memory for NPU
+    cleanDCache();
 
     // Get the current cycle counter value
     uint32_t cpuCyclesBegin = tflite::GetCurrentTimeTicks();
