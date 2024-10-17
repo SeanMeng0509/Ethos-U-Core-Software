@@ -49,6 +49,7 @@ function(build_openamp PROJECT_SYSTEM)
         OPENAMP_VERSION=0
         VIRTIO_DRIVER_SUPPORT=1
         VIRTIO_DEVICE_SUPPORT=1
+        VQ_RX_EMPTY_NOTIFY=0
         METAL_INTERNAL)
 
     target_link_libraries(openamp-${PROJECT_SYSTEM} PRIVATE
