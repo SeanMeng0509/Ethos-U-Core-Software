@@ -31,6 +31,7 @@ function(build_openamp PROJECT_SYSTEM)
         # OpenAMP
         openamp/lib/remoteproc/*.c
         openamp/lib/rpmsg/*.c
+        openamp/lib/utils/*.c
         openamp/lib/virtio/*.c)
 
     add_library(openamp-${PROJECT_SYSTEM} STATIC
