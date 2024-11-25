@@ -16,6 +16,15 @@ Supported CPU targets are any of the Cortex(R)-M processors with any of the
 supported features, for example cortex-m33+nodsp+nofp. A toolchain file is
 required to cross compile the software.
 
+## Compiler flags used
+
+The Arm Ethos-U core software component uses compiler flags defined in the
+toolchain file as explained in the "Building" section above. Please refer to the
+documentation for Arm Ethos-U core platform for a list of compiler flags used
+in the reference toolchain files provided. Also various parts of the core
+software may override the flags or append additional flags. Please refer to the
+compiler flags specified in the respective CMake files for that component.
+
 # Contributions
 
 The Arm Ethos-U project welcomes contributions under the Apache-2.0 license.
