@@ -236,10 +236,6 @@ target_compile_options(tflu
         -Wunused-variable
         -Wunused-function
         -Wvla
-
-    PUBLIC
-        -Wno-cast-align
-        -Wno-null-dereference
         -Wno-unused-parameter
         -Wno-switch-default
 )
