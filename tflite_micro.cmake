@@ -22,6 +22,7 @@ set(TFLM_PATH "${TENSORFLOW_PATH}/tensorflow/lite/micro")
 set(TFLM_BUILD_TYPE "release" CACHE STRING "TFLM build type, can be release, release_with_logs or debug")
 set(TFLM_OPTIMIZATION_LEVEL "-O2" CACHE STRING "TFLM kernel optimization level")
 set(TFLM_OPTIMIZE_KERNELS_FOR "speed" CACHE STRING "TFLM kernel implementation optimization type, can be speed or size")
+set(TFLM_BUILD_CORTEX_M_GENERIC TRUE CACHE BOOL "Build TFLM for Arm Cortex-M")
 
 #############################################################################
 # Helpers
@@ -170,19 +171,21 @@ endif()
 # Cortex-M generic
 #############################################################################
 
-tensorflow_target_sources_glob(tflu GLOB TRUE
-    ${TFLM_PATH}/cortex_m_generic/*.cc)
+if(TFLM_BUILD_CORTEX_M_GENERIC)
+    tensorflow_target_sources_glob(tflu GLOB TRUE
+        ${TFLM_PATH}/cortex_m_generic/*.cc)
 
-target_include_directories(tflu PRIVATE
-    ${TFLM_PATH}/cortex_m_generic)
+    target_include_directories(tflu PRIVATE
+        ${TFLM_PATH}/cortex_m_generic)
 
-# For DWT/PMU counters
-target_link_libraries(tflu PRIVATE cmsis_device)
-target_compile_definitions(tflu PRIVATE ${ARM_CPU})
+    # For DWT/PMU counters
+    target_link_libraries(tflu PRIVATE cmsis_device)
+    target_compile_definitions(tflu PRIVATE ${ARM_CPU})
 
-if(("${ARM_CPU}" STREQUAL "ARMCM55") OR ("${ARM_CPU}" STREQUAL "ARMCM85"))
-    target_compile_definitions(tflu PRIVATE
-        ARM_MODEL_USE_PMU_COUNTERS)
+    if(("${ARM_CPU}" STREQUAL "ARMCM55") OR ("${ARM_CPU}" STREQUAL "ARMCM85"))
+        target_compile_definitions(tflu PRIVATE
+            ARM_MODEL_USE_PMU_COUNTERS)
+    endif()
 endif()
 
 #############################################################################
