@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: Copyright 2019-2022, 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+# SPDX-FileCopyrightText: Copyright 2019-2022, 2024-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -46,7 +46,7 @@ if (${CMSIS_VER} EQUAL 5)
     cmake_path(SET CMSIS_DEVICE_PATH "${CMSIS_PATH}/Device/ARM")
     cmake_path(SET CMSIS_DEVICE_CPU_FEATURE "${ARM_CPU}${ARM_FEATURES}")
 else()
-    cmake_path(APPEND CMSIS_PATH "Cortex_DFP/Device/" OUTPUT_VARIABLE CMSIS_DEVICE_PATH)
+    cmake_path(APPEND CORTEX_DFP_PATH "Device/" OUTPUT_VARIABLE CMSIS_DEVICE_PATH)
     cmake_path(SET CMSIS_DEVICE_CPU_FEATURE "${ARM_CPU}")
 endif()
 
