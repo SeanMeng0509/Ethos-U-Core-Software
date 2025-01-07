@@ -14,7 +14,7 @@ to use, as well as the
 [```EventIDs```](https://www.keil.com/pack/doc/compiler/EventRecorder/html/group__EventRecorder__Data.html#ga44fa52e2007e535753fd4ba59b84d55d)
 for the EventRecorder entries. In the second step, ``configure`` is used to
 configure which PMU registers that is to be recorded. A list of available PMU
-registers can be found in [pmu_ethosu.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/include/pmu_ethosu.h?h=21.05-rc3#n55)
+registers can be found in [pmu_ethosu.h](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/include/pmu_ethosu.h?ref_type=heads#L58)
 in the core-driver repository. ```monitorSample``` is then used to record the
 values of the registers on the selected backend. Lastly, ```release```
 disables the PMU.
@@ -29,16 +29,16 @@ disables the PMU.
 
 ### Example
 An example on how to use Ethos-U monitor can be found in the
-[baremetal](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-platform.git/tree/applications/baremetal/main.cpp?id=afadfc1ccb22fee7463c0f7b4daf467dabe98534)
-application in the [ethosu-core-platform](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-platform.git) repository.
+[baremetal](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-platform/-/blob/main/applications/baremetal/main.cpp?ref_type=heads)
+application in the [ethosu-core-platform](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-platform) repository.
 
 The functions ```ethosu_inference_begin``` and ```ethosu_inference_end``` are
 defined as weak symbols in
-[ethosu_driver.c](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_driver.c?h=21.05-rc3#n265).
+[ethosu_driver.c](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/src/ethosu_driver.c?ref_type=heads#L238).
 
  They are called by the Ethos-U driver before and after the Ethos-U custom
  operator is executed. In the
- [example application](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-platform.git/tree/applications/baremetal/main.cpp?id=afadfc1ccb22fee7463c0f7b4daf467dabe98534)
+ [example application](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-platform/-/blob/main/applications/baremetal/main.cpp?ref_type=heads)
  a timer source is configured to periodically trigger an interrupt, on which the
  the configured PMU registers are sampled one by one and recorded using
  [EventRecorder](https://www.keil.com/pack/doc/compiler/EventRecorder/html/index.html)
@@ -64,7 +64,7 @@ In the example application, the following PMU registers are recorded:
 
 ```Id1``` and ```Id2``` are defined by the ```eventRecordIds``` parameter in the
 constructor of Ethos-U monitor. ```Value 1``` is the PMU register number, as
-represented by the [ethosu_pmu_event_type enum](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/include/pmu_ethosu.h?h=21.05-rc3#n55).
+represented by the [ethosu_pmu_event_type enum](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/include/pmu_ethosu.h?ref_type=heads#L58).
 ```Value 2``` is the value of the PMU register when read by the
 ```monitorSample``` function.
 
