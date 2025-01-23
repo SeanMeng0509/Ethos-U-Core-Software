@@ -38,19 +38,22 @@ macro(download_third_party target)
         cmake_policy(SET CMP0135 NEW)
     endif()
 
-    cmake_parse_arguments(DOWNLOAD "" "URL;URL_MD5;SOURCE_DIR" "" ${ARGN})
+    cmake_parse_arguments(DOWNLOAD "" "URL;URL_MD5" "" ${ARGN})
 
     message("Downloading ${DOWNLOAD_URL}")
 
+    # Set the SOURCE_SUBDIR to a non-existent folder to avoid adding
+    # downloaded CMake projects to the configure and build stage.
+    # FetchContent_Populate is deprecated, however there is no equivalent
+    # behaviour with FetchContent_MakeAvailable without this workaround.
     FetchContent_Declare(${target}
                          URL ${DOWNLOAD_URL}
                          URL_MD5 ${DOWNLOAD_MD5}
-                         SOURCE_DIR ${DOWNLOAD_SOURCE_DIR}
-                         ${PATCH_COMMAND})
+                         SOURCE_SUBDIR "NON_EXISTENT_FOLDER")
 
     FetchContent_GetProperties(${target})
     if (NOT ${target}_POPULATED)
-        FetchContent_Populate(${target})
+        FetchContent_MakeAvailable(${target})
     endif()
 
     cmake_policy(POP)
