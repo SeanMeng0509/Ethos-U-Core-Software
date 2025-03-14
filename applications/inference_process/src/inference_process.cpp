@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2019-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2019-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -314,10 +314,10 @@ void InferenceProcess::printJob(InferenceJob &job, tflite::MicroInterpreter &int
 }
 
 void InferenceProcess::printOutputTensor(TfLiteTensor *output, size_t bytesToPrint) {
-    constexpr auto crc           = Crc();
-    const uint32_t crc32         = crc.crc32(output->data.data, output->bytes);
-    const size_t numBytesToPrint = min(output->bytes, bytesToPrint);
-    int dims_size                = output->dims->size;
+    constexpr auto crc                    = Crc();
+    [[maybe_unused]] const uint32_t crc32 = crc.crc32(output->data.data, output->bytes);
+    const size_t numBytesToPrint          = min(output->bytes, bytesToPrint);
+    [[maybe_unused]] int dims_size        = output->dims->size;
 
     LOG("{\n");
     LOG("\"dims\": [%d,", dims_size);
@@ -342,7 +342,7 @@ void InferenceProcess::printOutputTensor(TfLiteTensor *output, size_t bytesToPri
     LOG("}");
 }
 
-void InferenceProcess::tfluDebugLog(const char *s) {
+void InferenceProcess::tfluDebugLog([[maybe_unused]] const char *s) {
     LOG("%s", s);
 }
 
