@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: Copyright 2021-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+# SPDX-FileCopyrightText: Copyright 2021-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -29,7 +29,7 @@ add_subdirectory(arm_profiler)
 # Build ethosu_monitor
 add_subdirectory(ethosu_monitor)
 
-# Build ethosu_logging
+# Build ethosu_log
 add_subdirectory(ethosu_log)
 
 # Build ethosu_profiler

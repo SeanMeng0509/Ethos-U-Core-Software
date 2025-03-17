@@ -1,6 +1,5 @@
 #
-# Copyright (c) 2021 Arm Limited. All rights reserved.
-#
+# SPDX-FileCopyrightText: Copyright 2021, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -18,4 +17,6 @@
 
 add_library(ethosu_log INTERFACE)
 target_include_directories(ethosu_log INTERFACE include)
-target_compile_definitions(ethosu_log INTERFACE ETHOSU_LOG_SEVERITY=${LOG_SEVERITY})
+target_compile_definitions(ethosu_log INTERFACE
+    ETHOSU_LOG_SEVERITY=${CORE_LOG_SEVERITY_INTEGER}
+    ETHOSU_LOG_ENABLE=$<BOOL:${CORE_LOG_ENABLE}>)

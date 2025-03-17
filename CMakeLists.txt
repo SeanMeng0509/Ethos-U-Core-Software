@@ -52,13 +52,14 @@ set(CORE_SOFTWARE_RTOS "None" CACHE STRING "Select RTOS to include. (None, All, 
 string(TOLOWER ${CORE_SOFTWARE_RTOS} CORE_SOFTWARE_RTOS_LOWER)
 
 set(LOG_NAMES err warning info debug)
-set(ETHOSU_LOG_SEVERITY "warning" CACHE STRING "Driver log severity level ${LOG_NAMES} (Defaults to warning)")
-set_property(CACHE ETHOSU_LOG_SEVERITY PROPERTY STRINGS ${LOG_NAMES})
+set(CORE_LOG_SEVERITY "warning" CACHE STRING "Core Software/Platform log severity level ${LOG_NAMES} (Defaults to warning)")
+set(CORE_LOG_ENABLE ON CACHE BOOL "Toggle Core Software/Platform logs on/off (Defaults to ON)")
+set_property(CACHE CORE_LOG_SEVERITY PROPERTY STRINGS ${LOG_NAMES})
 
-# Check that ETHOSU_LOG_SEVERITY has one of the supported levels
-list(FIND LOG_NAMES ${ETHOSU_LOG_SEVERITY} LOG_SEVERITY)
-if (${LOG_SEVERITY} EQUAL -1)
-    message(FATAL_ERROR "Unsupported log level ${ETHOSU_LOG_SEVERITY}")
+# Check that CORE_LOG_SEVERITY has one of the supported levels
+list(FIND LOG_NAMES ${CORE_LOG_SEVERITY} CORE_LOG_SEVERITY_INTEGER)
+if (${CORE_LOG_SEVERITY_INTEGER} EQUAL -1)
+    message(FATAL_ERROR "CORE_LOG_SEVERITY: Unsupported log level ${CORE_LOG_SEVERITY}")
 endif()
 
 #
@@ -96,5 +97,6 @@ message(STATUS "*******************************************************")
 message(STATUS "PROJECT_NAME                           : ${PROJECT_NAME}")
 message(STATUS "CORE_SOFTWARE_RTOS                     : ${CORE_SOFTWARE_RTOS}")
 message(STATUS "CORE_SOFTWARE_ACCELERATOR              : ${CORE_SOFTWARE_ACCELERATOR}")
-message(STATUS "ETHOSU_LOG_SEVERITY                    : ${ETHOSU_LOG_SEVERITY}")
+message(STATUS "CORE_LOG_ENABLE                        : ${CORE_LOG_ENABLE}")
+message(STATUS "CORE_LOG_SEVERITY                      : ${CORE_LOG_SEVERITY}")
 message(STATUS "*******************************************************")
