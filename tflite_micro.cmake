@@ -105,7 +105,7 @@ download_third_party(tensorflow-flatbuffers
     URL "https://github.com/google/flatbuffers/archive/v23.5.26.zip"
     URL_MD5 e87e8acd8e2d53653387ad78720316e2)
 
-target_include_directories(tflu PUBLIC
+target_include_directories(tflu SYSTEM PUBLIC
     ${tensorflow-flatbuffers_SOURCE_DIR}/include)
 
 target_compile_definitions(tflu PUBLIC
@@ -117,7 +117,7 @@ download_third_party(tensorflow-gemlowp
     URL "https://github.com/google/gemmlowp/archive/719139ce755a0f31cbf1c37f7f98adcc7fc9f425.zip"
     URL_MD5 7e8191b24853d75de2af87622ad293ba)
 
-target_include_directories(tflu PUBLIC
+target_include_directories(tflu SYSTEM PUBLIC
     ${tensorflow-gemlowp_SOURCE_DIR})
 
 # Ruy
@@ -126,7 +126,7 @@ download_third_party(tensorflow-ruy
     URL "https://github.com/google/ruy/archive/d37128311b445e758136b8602d1bbd2a755e115d.zip"
     URL_MD5 abf7a91eb90d195f016ebe0be885bb6e)
 
-target_include_directories(tflu PUBLIC
+target_include_directories(tflu SYSTEM PUBLIC
     ${tensorflow-ruy_SOURCE_DIR})
 
 #############################################################################
@@ -211,7 +211,7 @@ tensorflow_target_sources_glob(tflu GLOB_RECURSE FALSE
     ${TFLM_PATH}/../../compiler/mlir/lite/core/api/*.cc
     ${TFLM_PATH}/../../compiler/mlir/lite/schema/*.cc)
 
-target_include_directories(tflu PUBLIC
+target_include_directories(tflu SYSTEM PUBLIC
     ${TENSORFLOW_PATH})
 
 target_compile_definitions(tflu PUBLIC
@@ -244,6 +244,10 @@ target_compile_options(tflu
         -Wvla
         -Wno-unused-parameter
         -Wno-switch-default
+        -Wno-cast-align
+        -Wno-null-dereference
+        -Wno-redundant-decls
+        -Wno-shadow
 )
 
 # Install libraries and header files
