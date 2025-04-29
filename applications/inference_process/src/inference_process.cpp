@@ -157,7 +157,11 @@ bool InferenceProcess::runJob(InferenceJob &job) {
         return true;
     }
 
+    LOG("arena_used_bytes : %zu\n", interpreter.arena_used_bytes());
+
+#if ENABLE_TR_PRINT_OUTPUT
     printJob(job, interpreter);
+#endif
 
     // Compare the OFM with the expected reference data
     if (compareOfm(job, interpreter)) {
@@ -293,8 +297,6 @@ bool InferenceProcess::compareOfm(InferenceJob &job, tflite::MicroInterpreter &i
 }
 
 void InferenceProcess::printJob(InferenceJob &job, tflite::MicroInterpreter &interpreter) {
-    LOG("arena_used_bytes : %zu\n", interpreter.arena_used_bytes());
-
     // Print all of the output data, or the first NUM_BYTES_TO_PRINT bytes,
     // whichever comes first as well as the output shape.
     LOG("num_of_outputs: %u\n", interpreter.outputs_size());

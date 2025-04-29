@@ -1,6 +1,5 @@
 #
-# SPDX-FileCopyrightText: Copyright 2019-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
-#
+# SPDX-FileCopyrightText: Copyright 2019-2023, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -16,7 +15,7 @@
 # limitations under the License.
 #
 
-set(TR_PRINT_OUTPUT_BYTES "" CACHE STRING "Print output data.")
+set(TR_PRINT_OUTPUT_BYTES OFF CACHE BOOL "Toggle printing output data (Default to OFF)")
 
 add_library(inference_process INTERFACE)
 
@@ -33,6 +32,8 @@ if (TARGET ethosu_log)
 endif()
 
 target_sources(inference_process INTERFACE src/inference_process.cpp)
+
+target_compile_definitions(inference_process INTERFACE ENABLE_TR_PRINT_OUTPUT=$<BOOL:${TR_PRINT_OUTPUT_BYTES}>)
 
 if (DEFINED INFERENCE_PROCESS_OPS_RESOLVER)
     target_compile_definitions(inference_process INTERFACE INFERENCE_PROCESS_OPS_RESOLVER=${INFERENCE_PROCESS_OPS_RESOLVER})
