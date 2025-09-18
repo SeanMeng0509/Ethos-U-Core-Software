@@ -16,6 +16,7 @@
 #
 
 set(TR_PRINT_OUTPUT_BYTES OFF CACHE BOOL "Toggle printing output data (Default to OFF)")
+set(TR_PRINT_TENSOR_ARENA_BYTES OFF CACHE BOOL "Toggle printing tensor arena data (Default to OFF)")
 
 add_library(inference_process INTERFACE)
 
@@ -33,7 +34,9 @@ endif()
 
 target_sources(inference_process INTERFACE src/inference_process.cpp)
 
-target_compile_definitions(inference_process INTERFACE ENABLE_TR_PRINT_OUTPUT=$<BOOL:${TR_PRINT_OUTPUT_BYTES}>)
+target_compile_definitions(inference_process INTERFACE
+    ENABLE_TR_PRINT_OUTPUT=$<BOOL:${TR_PRINT_OUTPUT_BYTES}>
+    ENABLE_TR_PRINT_TENSOR_ARENA=$<BOOL:${TR_PRINT_TENSOR_ARENA_BYTES}>)
 
 if (DEFINED INFERENCE_PROCESS_OPS_RESOLVER)
     target_compile_definitions(inference_process INTERFACE INFERENCE_PROCESS_OPS_RESOLVER=${INFERENCE_PROCESS_OPS_RESOLVER})

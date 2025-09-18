@@ -159,9 +159,7 @@ bool InferenceProcess::runJob(InferenceJob &job) {
 
     LOG("arena_used_bytes : %zu\n", interpreter.arena_used_bytes());
 
-#if ENABLE_TR_PRINT_OUTPUT
-    printJob(job, interpreter);
-#endif
+    printJob(job, interpreter, tensorArena);
 
     // Compare the OFM with the expected reference data
     if (compareOfm(job, interpreter)) {
@@ -296,7 +294,17 @@ bool InferenceProcess::compareOfm(InferenceJob &job, tflite::MicroInterpreter &i
     return false;
 }
 
-void InferenceProcess::printJob(InferenceJob &job, tflite::MicroInterpreter &interpreter) {
+void InferenceProcess::printJob(InferenceJob &job, tflite::MicroInterpreter &interpreter, uint8_t *tensorArena) {
+#if ENABLE_TR_PRINT_OUTPUT
+    printOutput(job, interpreter);
+#endif
+
+#if ENABLE_TR_PRINT_TENSOR_ARENA
+    printTensorArena(interpreter, tensorArena);
+#endif
+}
+
+void InferenceProcess::printOutput(InferenceJob &job, tflite::MicroInterpreter &interpreter) {
     // Print all of the output data, or the first NUM_BYTES_TO_PRINT bytes,
     // whichever comes first as well as the output shape.
     LOG("num_of_outputs: %u\n", interpreter.outputs_size());
@@ -342,6 +350,17 @@ void InferenceProcess::printOutputTensor(TfLiteTensor *output, size_t bytesToPri
     }
 
     LOG("}");
+}
+
+void InferenceProcess::printTensorArena(tflite::MicroInterpreter &interpreter, uint8_t *tensorArena) {
+    LOG("tensor_arena_begin\n");
+    LOG("{\n");
+    LOG("\"data_bytes\": %d,\n", interpreter.arena_used_bytes());
+    LOG("\"data\":\"");
+    printBase64(tensorArena, interpreter.arena_used_bytes());
+    LOG("\"\n");
+    LOG("}\n");
+    LOG("tensor_arena_end\n");
 }
 
 void InferenceProcess::tfluDebugLog([[maybe_unused]] const char *s) {

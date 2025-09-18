@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2019-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2019-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -75,8 +75,10 @@ protected:
     static bool copyIfm(InferenceJob &job, tflite::MicroInterpreter &interpreter);
     static bool copyOfm(InferenceJob &job, tflite::MicroInterpreter &interpreter);
     static bool compareOfm(InferenceJob &job, tflite::MicroInterpreter &interpreter);
-    static void printJob(InferenceJob &job, tflite::MicroInterpreter &interpreter);
+    static void printJob(InferenceJob &job, tflite::MicroInterpreter &interpreter, uint8_t *tensorArena);
+    static void printOutput(InferenceJob &job, tflite::MicroInterpreter &interpreter);
     static void printOutputTensor(TfLiteTensor *output, size_t bytesToPrint);
+    static void printTensorArena(tflite::MicroInterpreter &interpreter, uint8_t *tensorArena);
     static void tfluDebugLog(const char *s);
 
     uint8_t *tensorArena;
