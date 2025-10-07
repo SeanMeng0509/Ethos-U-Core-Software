@@ -330,13 +330,11 @@ void InferenceProcess::printOutputTensor(TfLiteTensor *output, size_t bytesToPri
     [[maybe_unused]] int dims_size        = output->dims->size;
 
     LOG("{\n");
-    LOG("\"dims\": [%d,", dims_size);
-
-    for (int i = 0; i < output->dims->size - 1; ++i) {
-        LOG("%d,", output->dims->data[i]);
+    LOG("\"dims\": [%d", dims_size);
+    for (int i = 0; i < output->dims->size; ++i) {
+        LOG(",%d", output->dims->data[i]);
     }
-
-    LOG("%d],\n", output->dims->data[dims_size - 1]);
+    LOG("],\n");
     LOG("\"data_address\": \"%08" PRIx32 "\",\n", (uint32_t)output->data.data);
     LOG("\"data_bytes\": %d,\n", output->bytes);
 
